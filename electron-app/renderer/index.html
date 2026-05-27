@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Interview Coach</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- ─────────── HOME / PICKER ─────────── -->
+<section id="home" class="screen visible">
+  <header>
+    <div class="brand">
+      <h1>Interview Coach</h1>
+      <span class="subtitle">Mock Interview · Interviewer</span>
+    </div>
+  </header>
+  <main class="home-main">
+    <h2 class="section-h">Start a new rehearsal</h2>
+    <div class="mode-grid">
+      <button class="mode-card" data-mode="cv">
+        <div class="mode-name">CV-focused</div>
+        <div class="mode-time">~10 min</div>
+        <div class="mode-desc">Drill metric claims one-by-one. STAR/PAR probes on scope, baseline, methodology, attribution.</div>
+      </button>
+      <button class="mode-card primary-mode" data-mode="full">
+        <div class="mode-name">Full interview</div>
+        <div class="mode-time">~25–30 min</div>
+        <div class="mode-desc">Complete mock: intro → deck walkthrough → culture-fit. The Tuesday rehearsal.</div>
+      </button>
+      <button class="mode-card" data-mode="deck">
+        <div class="mode-name">Deck-focused</div>
+        <div class="mode-time">~12–18 min</div>
+        <div class="mode-desc">Walk the deck top-to-bottom. Interviewer Socratic-probes the weakest slides + hidden POVs.</div>
+      </button>
+      <button class="mode-card" data-mode="culture">
+        <div class="mode-name">Culture-fit</div>
+        <div class="mode-time">~10 min</div>
+        <div class="mode-desc">4–5 values questions. Why APM, failure, changed-your-mind, conflict, why-leaving-current-role.</div>
+      </button>
+    </div>
+
+    <h2 class="section-h">Past rehearsals</h2>
+    <ul id="sessions-list" class="sessions-list">
+      <li class="sessions-empty">No past rehearsals yet — pick a mode above to start.</li>
+    </ul>
+  </main>
+</section>
+
+<!-- ─────────── ACTIVE SESSION ─────────── -->
+<section id="session" class="screen">
+  <header>
+    <div class="brand">
+      <div class="dot" id="status-dot"></div>
+      <h1>Interview Coach</h1>
+      <span class="subtitle" id="session-mode-tag">·</span>
+    </div>
+    <div class="status">
+      <span class="state-label" id="state-label">Booting…</span>
+      <span class="timing" id="timing"></span>
+    </div>
+  </header>
+
+  <main class="session-main">
+    <div class="transcript" id="transcript"></div>
+    <div class="bottom">
+      <div class="meter" id="meter"><div class="bar"></div></div>
+      <div class="controls">
+        <button id="record-btn" class="primary">Press SPACE to start speaking</button>
+        <div class="secondary-controls">
+          <button id="feedback-btn" title="Live feedback (F)">Feedback</button>
+          <button id="quit-btn" title="End &amp; debrief (Q)">End session</button>
+        </div>
+      </div>
+      <div class="hints">
+        <kbd>SPACE</kbd> start / stop &nbsp;·&nbsp;
+        <kbd>F</kbd> feedback &nbsp;·&nbsp;
+        <kbd>Q</kbd> end &amp; debrief
+      </div>
+    </div>
+  </main>
+
+  <footer><span id="log" class="log"></span></footer>
+</section>
+
+<!-- ─────────── VIEWER (read-only past session) ─────────── -->
+<section id="viewer" class="screen">
+  <header>
+    <div class="brand">
+      <button id="back-btn" class="back-btn" title="Back to home">←</button>
+      <h1 id="viewer-title">Session</h1>
+      <span class="subtitle" id="viewer-meta">·</span>
+    </div>
+  </header>
+
+  <nav class="tabs">
+    <button class="tab active" data-tab="feedback">Coach feedback</button>
+    <button class="tab" data-tab="transcript">Transcript</button>
+    <button class="tab" data-tab="live">Live notes</button>
+  </nav>
+
+  <main class="viewer-main">
+    <pre id="tab-feedback" class="tab-pane active"></pre>
+    <pre id="tab-transcript" class="tab-pane"></pre>
+    <pre id="tab-live" class="tab-pane"></pre>
+  </main>
+</section>
+
+<script src="renderer.js"></script>
+</body>
+</html>

@@ -1,0 +1,34 @@
+# Sessions — every rehearsal writes transcripts here, personal content
+sessions/
+
+# Models — too big for git, downloaded by setup.sh
+models/
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+*.egg-info/
+.pytest_cache/
+
+# Node
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+
+# macOS
+.DS_Store
+*.swp
+
+# Editor
+.vscode/
+.idea/
+*.sublime-*
+
+# Local config / secrets (none currently in repo, defensive)
+.env
+.env.local
+*.key
+*.pem

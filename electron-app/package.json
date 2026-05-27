@@ -1,0 +1,12 @@
+{
+  "name": "interview-coach",
+  "version": "1.0.0",
+  "description": "Voice-to-voice mock interviewer for the PM-role mock interview",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron ."
+  },
+  "devDependencies": {
+    "electron": "^33.0.0"
+  }
+}
